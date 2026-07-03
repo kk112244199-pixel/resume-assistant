@@ -1,0 +1,16 @@
+name: resume-assistant
+
+services:
+  resume-assistant:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume-assistant
+    environment:
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL}
+      OPENAI_MODEL: ${OPENAI_MODEL}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      STREAMLIT_SERVER_PORT: "8501"
+    ports:
+      - "8892:8501"
+    restart: unless-stopped
